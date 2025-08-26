@@ -1,5 +1,9 @@
 import React from "react"
 import { useState } from "react"
+import axios from "axios"
+import { CurrentWeatherCard } from "./components/CurrentWeatherCard"
+
+const API_KEY= "1cc615d46c4de302dbd2c9d3a4ae590f"
 
 function App() {
   const [coordinates, setCoordinates] = useState({
@@ -7,19 +11,28 @@ function App() {
     longitude: 0
   })
 
-  function handleLocationSearch(e) {
+  const [currentData, setCurrentData] =useState({})
+  const [hourlyData, setHourlyData] =useState([])
+  const [dailyData, setDailyData] =useState([])
 
-  }
+  async function handleLocationSearch(e) {
+  e.preventDefault()
+
+  let response = await axios.get(`https://api.openweathermap.org/data/3.0/onecall?lat=${coordinates.latitude}&lon=${coordinates.longitude}&units=imperial&appid=${API_KEY}`)
+    setCurrentData(response.data.current)
+    setHourlyData(response.data.hourly)
+    setDailyData(response.data.daily)
+}
 
   function handleChange(e) {
     setCoordinates({... coordinates, [e.target.name]: Number(e.target.value)   })
   }
   
   return (
-    <div className="w-screen h-screen flex flex-col bg-gradient-to-b from-blue-300 to-white">
+    <div className=" text-black w-screen h-screen flex flex-col bg-gradient-to-b from-blue-300 to-white">
       <div className="mx-auto p-6 bg-white shadow-md rounded-lg">
         <form onSubmit={handleLocationSearch} className="space-y-4">
-        <input 
+        <input
         placeholder={'Gjeresia'} 
         onChange={handleChange}
         name={'latitude'}
@@ -37,7 +50,7 @@ function App() {
         <input 
         placeholder={'Gjatesia'}
          onChange={handleChange}
-         name={'longtitude'}
+         name={'longitude'}
          type="number"
         step='0.01'
         required
@@ -54,6 +67,7 @@ function App() {
         ">Kerko</button>
         </form>
       </div>
+    <CurrentWeatherCard/>
     </div>
   )
 }
