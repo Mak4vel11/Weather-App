@@ -2,6 +2,7 @@ import React from "react"
 import { useState } from "react"
 import axios from "axios"
 import { CurrentWeatherCard } from "./components/CurrentWeatherCard"
+import HourlyWeatherCard from "./components/HourlyWeatherCard"
 
 const API_KEY= "1cc615d46c4de302dbd2c9d3a4ae590f"
 
@@ -91,10 +92,10 @@ function App() {
       </div>
       <div className="flex justify-center mg-48">
         {activeTab === 'hourly' && (
-            <div>
-              {hourlyData.map((hour, index) => {
-                
-              })}
+            <div className="overflow-x-scroll flex w-10/12 space-x-4 p-4">
+              {hourlyData.map((hour, index) => (
+               <HourlyWeatherCard hour={hour} key={index} />
+              ))}
             </div>
           )}
       </div>
