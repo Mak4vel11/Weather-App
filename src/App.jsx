@@ -4,6 +4,8 @@ import axios from "axios"
 import { CurrentWeatherCard } from "./components/CurrentWeatherCard"
 import HourlyWeatherCard from "./components/HourlyWeatherCard"
 import DailyWeatherCard from "./components/DailyWeatherCard"
+import Map from "./components/Map"
+
 
 const API_KEY= "1cc615d46c4de302dbd2c9d3a4ae590f"
 
@@ -85,6 +87,12 @@ function App() {
         "> 
           Moti  </h3>
       <CurrentWeatherCard weatherData={currentData} timezone={timezone}/>
+      </div>
+      <div>
+           <h3 className="
+        text-2xl font-semibold text-grey-800 text-center mb-4
+        ">  Lokacjoni i Hartes </h3>
+        <Map latitude={coordinates.latitude} longitude={coordinates.longitude}/>
       </div>
       </div>
       <div className="flex justify-center space-x-4 mb-6 mt-24">
