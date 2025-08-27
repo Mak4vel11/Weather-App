@@ -14,6 +14,8 @@ function App() {
   const [currentData, setCurrentData] =useState({})
   const [hourlyData, setHourlyData] =useState([])
   const [dailyData, setDailyData] =useState([])
+  const [loading, setLoading] = useState(true)
+  const [timezone, setTimeZone] = useState("")
 
   async function handleLocationSearch(e) {
   e.preventDefault()
@@ -22,6 +24,8 @@ function App() {
     setCurrentData(response.data.current)
     setHourlyData(response.data.hourly)
     setDailyData(response.data.daily)
+    setTimeZone(response.data.timezone)
+    setLoading(false)
 }
 
   function handleChange(e) {
@@ -67,7 +71,9 @@ function App() {
         ">Kerko</button>
         </form>
       </div>
-    <CurrentWeatherCard/>
+      {!loading &&
+    <CurrentWeatherCard weatherData={currentData} timezone={timezone}/>
+    }
     </div>
   )
 }
