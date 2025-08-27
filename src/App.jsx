@@ -16,6 +16,7 @@ function App() {
   const [dailyData, setDailyData] =useState([])
   const [loading, setLoading] = useState(true)
   const [timezone, setTimeZone] = useState("")
+  const [activeTab, setActiveTab] = useState("hourly")
 
   async function handleLocationSearch(e) {
   e.preventDefault()
@@ -34,7 +35,9 @@ function App() {
   
   return (
     <div className=" text-black w-screen h-screen flex flex-col bg-gradient-to-b from-blue-300 to-white">
-      <div className="mx-auto p-6 bg-white shadow-md rounded-lg">
+      <h3 className="text-2xl font-semibold text-gray-800 text-center mt-16">Kerko Gjatesine / Gjeresine</h3>
+      <div className=" mt-2 mx-auto p-6 bg-white shadow-md rounded-lg">
+        <div className="text-2xl font-semibold text-gray-800 text-center mb-3 ">Shiko motin , kudo ne bote 😀 ! </div>
         <form onSubmit={handleLocationSearch} className="space-y-4">
         <input
         placeholder={'Gjeresia'} 
@@ -71,8 +74,31 @@ function App() {
         ">Kerko</button>
         </form>
       </div>
-      {!loading &&
-    <CurrentWeatherCard weatherData={currentData} timezone={timezone}/>
+      {!loading && 
+      <>
+      <div className="mt-16 flex flex-row justify-center space-x-12 ">
+      <div >
+        <h3 className="
+        text-2xl font-semibold text-grey-800 text-center mb-4
+        "> 
+          Moti  </h3>
+      <CurrentWeatherCard weatherData={currentData} timezone={timezone}/>
+      </div>
+      </div>
+      <div className="flex justify-center space-x-4 mb-6 mt-24">
+        <button  className={`px-4 py-2 rounded-md ${activeTab === "hourly" ? "bg-blue-500 text-white" : " bg-gray-200 text-gray-700"}`} onClick={() => setActiveTab('hourly')}>Parashikimi / Ore</button>
+        <button className={`px-4 py-2 rounded-md ${activeTab === "daily" ? "bg-blue-500 text-white" : " bg-gray-200 text-gray-700"}`} onClick={() => setActiveTab('daily')}>Parashikimi / Dite</button>
+      </div>
+      <div className="flex justify-center mg-48">
+        {activeTab === 'hourly' && (
+            <div>
+              {hourlyData.map((hour, index) => {
+                
+              })}
+            </div>
+          )}
+      </div>
+      </>
     }
     </div>
   )

@@ -37,6 +37,15 @@ export function CurrentWeatherCard( { weatherData, timezone} ) {
         <h2 className="text-2xl font-semibold">Informacjoni Aktual i Motit</h2>
       </div>
       <div className="p-6">
+            <div className="flex justify-center mb-4  ">
+                        <div className="bg-blue-100 rounded-full p-2 flex justify-center items-center" > 
+                            <img  src={`https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`}
+                                alt="Weather Icon "
+                                className="w-20 h-20"
+                            /> 
+                         
+                        </div>
+            </div>
         <div className="text-center mb-4">
         <p className="text-xl font-medium text-gray-700">{weatherData.weather[0].main}</p>
         <p className="text-gray-500">{weatherData.weather[0].description}</p>
